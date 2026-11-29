@@ -133,29 +133,29 @@ The diagram below illustrates the runtime interaction between the user, the coor
 ```mermaid
 sequenceDiagram
     actor User
-    participant Main as "main.py (__main__)"
-    participant Team as "Financial Research Team"
-    participant Fin as "Financial Agent"
-    participant YF as "YFinanceTools"
-    participant Web as "Web Search Agent"
-    participant Search as "WebSearchTools"
+    participant Main as main.py
+    participant Team as Financial Research Team
+    participant Fin as Financial Agent
+    participant YF as YFinanceTools
+    participant Web as Web Search Agent
+    participant Search as WebSearchTools
 
-    Main->>Main: load_dotenv() & validate GROQ_API_KEY
-    Main->>Team: print_response(NFLX 6-part query, stream=True)
+    Main->>Main: Load .env and validate GROQ_API_KEY
+    Main->>Team: Call print_response with 6-part NFLX query
 
     par Quantitative Delegation
-        Team->>Fin: Fetch stock price, consensus & fundamentals
+        Team->>Fin: Fetch stock price, consensus, and fundamentals
         Fin->>YF: Query NFLX market data
-        YF-->>Fin: Structured price, ratings & fundamentals
-        Fin-->>Team: Tabulated metrics + factual summary
+        YF-->>Fin: Return price, ratings, and fundamentals
+        Fin-->>Team: Return tabulated metrics and factual summary
     and Qualitative Delegation
         Team->>Web: Search latest NFLX financial news
         Web->>Search: Execute web search queries
-        Search-->>Web: Recent articles & source URLs
-        Web-->>Team: Cited news digest
+        Search-->>Web: Return recent articles and source URLs
+        Web-->>Team: Return cited news digest
     end
 
-    Team->>Team: Merge facts, tables & sources; separate analysis
+    Team->>Team: Merge facts, tables, and sources while separating analysis
     Team-->>User: Stream unified Markdown report to terminal
 ```
 
