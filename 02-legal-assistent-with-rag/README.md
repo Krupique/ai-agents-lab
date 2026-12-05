@@ -6,8 +6,8 @@
 
 ## Table of Contents
 
-1. [Project Overview (For Recruiters & Non-Technical Readers)](#1-project-overview-for-recruiters--non-technical-readers)
-2. [System Architecture & Hybrid RAG Design (For Researchers & Engineers)](#2-system-architecture--hybrid-rag-design-for-researchers--engineers)
+1. [Project Overview](#1-project-overview)
+2. [System Architecture & Hybrid RAG Design](#2-system-architecture--hybrid-rag-design)
 3. [Step-by-Step Pipeline Breakdown](#3-step-by-step-pipeline-breakdown)
 4. [Execution Flow & Sequence Diagram](#4-execution-flow--sequence-diagram)
 5. [Design Decisions, Trade-Offs & Observed Output](#5-design-decisions-trade-offs--observed-output)
@@ -16,7 +16,7 @@
 
 ---
 
-## 1. Project Overview (For Recruiters & Non-Technical Readers)
+## 1. Project Overview
 
 ### The Business Problem
 In regulated industries like semiconductors, finance, and retail, **legal risk directly drives financial performance**. For instance, export controls, data-privacy laws, antitrust scrutiny, or intellectual-property disputes can materially alter a company's revenue and valuation.
@@ -43,7 +43,7 @@ In **Retail & E-Commerce Commercial Intelligence**, high-stakes decisions freque
 
 ---
 
-## 2. System Architecture & Hybrid RAG Design (For Researchers & Engineers)
+## 2. System Architecture & Hybrid RAG Design
 
 Unlike [Project 01](../01-financial-makert-analysis/README.md)—which delegated orchestration to the Agno framework—**Project 02 intentionally implements the entire RAG ingestion, vector retrieval, specialist tool wrappers, and Chain-of-Thought synthesis in pure Python**. This exposes every architectural primitive transparently without framework abstractions.
 
